@@ -1,6 +1,7 @@
-# Premium Dental Care
+# Fern on a Growth Plan
 
-In 2030, your toothbrush will refuse to start until you watch a 15-second ad, and you'll call the premium plan 'dental care.'
+One-line 2030 prediction (132/180 chars):
 
-Run `python3 main.py`; it writes the one line above to `/output/entry.txt`
-(or `$OUTPUT_PATH` when set). 125 of 180 characters.
+> In 2030, your houseplant gets a quarterly performance review, and the fern by the sink is put on a growth plan for 'low visibility.'
+
+`main.py` writes the line to `/output/entry.txt`.

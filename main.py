@@ -1,18 +1,25 @@
-"""One-line world prediction for 2030: funny yet eerily plausible daily life."""
+"""Fern on a Growth Plan -- one-line world prediction for 2030.
+
+The field is saturated with judging fridges, premium subscriptions and
+AI calendars, so this goes corporate-botanical instead: eerily
+plausible everyday bureaucracy, with the pun saved for the last clause.
+Gate: one plain-text English line, at most 180 characters.
+"""
 import os
 from pathlib import Path
 
 LINE = (
-    "In 2030, your toothbrush will refuse to start until you watch a "
-    "15-second ad, and you'll call the premium plan 'dental care.'"
+    "In 2030, your houseplant gets a quarterly performance review, "
+    "and the fern by the sink is put on a growth plan for 'low visibility.'"
 )
 MAX_CHARS = 180
 
 
 def main() -> None:
-    # Gate: exactly one non-blank line of 1..MAX_CHARS characters.
-    if not LINE.strip() or "\n" in LINE or not 1 <= len(LINE) <= MAX_CHARS:
-        raise SystemExit(f"line fails gate: {len(LINE)} chars, max {MAX_CHARS}")
+    if "\n" in LINE or LINE != LINE.strip():
+        raise SystemExit("entry must be exactly one clean line")
+    if not 1 <= len(LINE) <= MAX_CHARS:
+        raise SystemExit(f"line is {len(LINE)} chars, gate is 1-{MAX_CHARS}")
     out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE + "\n", encoding="utf-8")
