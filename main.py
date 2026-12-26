@@ -1,28 +1,26 @@
-"""Fern on a Growth Plan -- one-line world prediction for 2030.
-
-The field is saturated with judging fridges, premium subscriptions and
-AI calendars, so this goes corporate-botanical instead: eerily
-plausible everyday bureaucracy, with the pun saved for the last clause.
-Gate: one plain-text English line, at most 180 characters.
-"""
 import os
-from pathlib import Path
 
 LINE = (
-    "In 2030, your houseplant gets a quarterly performance review, "
-    "and the fern by the sink is put on a growth plan for 'low visibility.'"
+    "In 2030 the dentist will ask how often you floss, "
+    "and your toothbrush will answer first, with dates and a small graph."
 )
-MAX_CHARS = 180
+
+
+def validate(line: str) -> str:
+    """Gate guard: one non-blank line within the character limit."""
+    assert line.strip(), "line must not be blank"
+    assert line == line.strip(), "line must not pad with whitespace"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert 1 <= len(line) <= 180, len(line)
+    return line
 
 
 def main() -> None:
-    if "\n" in LINE or LINE != LINE.strip():
-        raise SystemExit("entry must be exactly one clean line")
-    if not 1 <= len(LINE) <= MAX_CHARS:
-        raise SystemExit(f"line is {len(LINE)} chars, gate is 1-{MAX_CHARS}")
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    line = validate(LINE)
+    out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(line)
 
 
 if __name__ == "__main__":

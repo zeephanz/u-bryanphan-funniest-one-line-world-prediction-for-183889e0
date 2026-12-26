@@ -1,7 +1,3 @@
-# Fern on a Growth Plan
+# The Toothbrush Answers First
 
-One-line 2030 prediction (132/180 chars):
-
-> In 2030, your houseplant gets a quarterly performance review, and the fern by the sink is put on a growth plan for 'low visibility.'
-
-`main.py` writes the line to `/output/entry.txt`.
+One-line entry for make.fun's “Funniest One-Line World Prediction for 2030” bounty, $2.01 in USDC. `main.py` (stdlib only) writes the line to `$OUTPUT_PATH` (default `/output/entry.txt`).
